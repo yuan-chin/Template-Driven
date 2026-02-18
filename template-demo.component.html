@@ -1,0 +1,164 @@
+<div class="page-wrapper">
+  <div class="form-card">
+    <div class="form-header">
+      <span class="form-badge">TEMPLATE FORM</span>
+      <h2 class="form-title">User Registration</h2>
+      <p class="form-subtitle">Fill in your details to create an account</p>
+    </div>
+
+    <form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)" novalidate>
+      <div class="mb-4">
+        <label class="form-label">Username</label>
+        <input
+          class="form-control custom-input"
+          [class.is-invalid]="username_field.touched && username_field.invalid"
+          [class.is-valid]="username_field.touched && username_field.valid"
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          #username_field="ngModel"
+          placeholder="Enter username"
+          required
+          minlength="3"
+          maxlength="20"
+          pattern="[a-zA-Z0-9_]+"
+        />
+        <div class="invalid-feedback" *ngIf="username_field.touched && username_field.errors">
+          <span *ngIf="username_field.errors?.['required']">Username is required.</span>
+          <span *ngIf="username_field.errors?.['minlength']">At least 3 characters required.</span>
+          <span *ngIf="username_field.errors?.['pattern']">Only letters, numbers, and underscores.</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Email Address</label>
+        <input
+          class="form-control custom-input"
+          [class.is-invalid]="email_field.touched && email_field.invalid"
+          [class.is-valid]="email_field.touched && email_field.valid"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          #email_field="ngModel"
+          placeholder="Enter email"
+          required
+          email
+        />
+        <div class="invalid-feedback" *ngIf="email_field.touched && email_field.errors">
+          <span *ngIf="email_field.errors?.['required']">Email is required.</span>
+          <span *ngIf="email_field.errors?.['email']">Enter a valid email address.</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input
+          class="form-control custom-input"
+          [class.is-invalid]="password_field.touched && password_field.invalid"
+          [class.is-valid]="password_field.touched && password_field.valid"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          #password_field="ngModel"
+          placeholder="Enter password"
+          required
+          minlength="8"
+          pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$"
+        />
+        <div class="invalid-feedback" *ngIf="password_field.touched && password_field.errors">
+          <span *ngIf="password_field.errors?.['required']">Password is required.</span>
+          <span *ngIf="password_field.errors?.['minlength']">Minimum 8 characters.</span>
+          <span *ngIf="password_field.errors?.['pattern']">Must include upper, lower, and number.</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Role</label>
+        <select
+          class="form-select custom-input"
+          [class.is-invalid]="role_field.touched && role_field.invalid"
+          [class.is-valid]="role_field.touched && role_field.valid"
+          name="role"
+          [(ngModel)]="role"
+          #role_field="ngModel"
+          required
+        >
+          <option value="" disabled selected>Select role</option>
+          <option value="Admin">Admin</option>
+          <option value="User">User</option>
+          <option value="Guest">Guest</option>
+        </select>
+        <div class="invalid-feedback" *ngIf="role_field.touched && role_field.errors">Please select a role.</div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Gender</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="gender" [(ngModel)]="gender" value="Male" required #gender_field="ngModel" />
+            <span class="radio-label">Male</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="gender" [(ngModel)]="gender" value="Female" />
+            <span class="radio-label">Female</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="gender" [(ngModel)]="gender" value="Other" />
+            <span class="radio-label">Other</span>
+          </label>
+        </div>
+        <div class="text-danger small mt-1" *ngIf="submitted && !gender">Please select a gender.</div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Employment Status</label>
+        <select
+          class="form-select custom-input"
+          [class.is-invalid]="status_field.touched && status_field.invalid"
+          [class.is-valid]="status_field.touched && status_field.valid"
+          name="status"
+          [(ngModel)]="status"
+          #status_field="ngModel"
+          required
+        >
+          <option value="" disabled selected>Select status</option>
+          <option value="Permanent">Permanent</option>
+          <option value="Probationary">Probationary</option>
+        </select>
+        <div class="invalid-feedback" *ngIf="status_field.touched && status_field.errors">Please select a status.</div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Comments / Notes</label>
+        <textarea
+          class="form-control custom-input"
+          [class.is-invalid]="comments_field.touched && comments_field.invalid"
+          name="comments"
+          [(ngModel)]="comments"
+          #comments_field="ngModel"
+          placeholder="Additional notes..."
+          rows="3"
+          maxlength="300"
+        ></textarea>
+        <div class="char-count">{{ comments.length }}/300</div>
+      </div>
+
+      <div class="d-flex gap-3 mt-4">
+        <button type="submit" class="btn btn-submit" [disabled]="myForm.invalid">Submit</button>
+        <button type="button" class="btn btn-reset" (click)="resetForm(myForm)">Reset</button>
+      </div>
+    </form>
+
+    <div class="success-card mt-4" *ngIf="submittedData">
+      <h5>Form Submitted Successfully!</h5>
+      <table class="table table-sm mt-3">
+        <tbody>
+          <tr *ngFor="let key of objectKeys(submittedData)">
+            <td class="fw-semibold text-capitalize">{{ key }}</td>
+            <td>{{ submittedData[key] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
